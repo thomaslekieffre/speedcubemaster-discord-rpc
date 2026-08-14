@@ -1,11 +1,11 @@
 {
   "name": "speedcubemaster-discord-rpc-generate-icons",
   "version": "1.0.0",
-  "description": "Génère les PNG puzzles pour Discord Rich Presence via cubing.js + Puppeteer",
+  "description": "Génère les PNG puzzles pour Discord Rich Presence (SVG pur → sharp)",
   "scripts": {
-    "generate": "node index.js"
+    "generate": "node generate.js"
   },
   "dependencies": {
-    "puppeteer": "^22.0.0"
+    "sharp": "^0.33.0"
   }
 }

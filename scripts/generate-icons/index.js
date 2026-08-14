@@ -16,7 +16,7 @@ const { pathToFileURL } = require('url');
 const VIEWER   = pathToFileURL(path.join(__dirname, 'viewer.html')).href;
 const OUT_DIR  = path.join(__dirname, 'output');
 const SIZE     = 512;
-const WAIT_MS  = 4000; // temps de rendu WebGL
+const WAIT_MS  = 3000;
 
 const PUZZLES = [
   'puzzle_3x3', 'puzzle_2x2', 'puzzle_4x4', 'puzzle_5x5',
@@ -32,8 +32,6 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
-      '--enable-unsafe-webgpu',
-      '--enable-webgl',
     ],
   });
 

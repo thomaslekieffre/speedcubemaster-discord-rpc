@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #000; display: flex; flex-wrap: wrap; }
+    body { background: #1a1a2e; display: flex; flex-wrap: wrap; }
     .puzzle { width: 512px; height: 512px; position: relative; }
     twisty-player { width: 512px; height: 512px; display: block; }
   </style>
@@ -35,10 +35,9 @@
 
       const player = new TwistyPlayer({
         puzzle,
-        visualization: '3D',
+        visualization: '2D',
         background:    'none',
         controlPanel:  'none',
-        hintFacelets:  'none',
       });
 
       wrap.appendChild(player);
