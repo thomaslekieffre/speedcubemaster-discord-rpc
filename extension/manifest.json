@@ -8,7 +8,7 @@
   "host_permissions": [
     "*://speedcubemaster.app/*",
     "*://*.speedcubemaster.app/*",
-    "*://localhost:3000/*"
+    "http://localhost:3000/*"
   ],
 
   "background": {
@@ -20,7 +20,7 @@
       "matches": [
         "*://speedcubemaster.app/*",
         "*://*.speedcubemaster.app/*",
-        "*://localhost:3000/*"
+        "http://localhost:3000/*"
       ],
       "js": ["content.js"],
       "run_at": "document_start"
