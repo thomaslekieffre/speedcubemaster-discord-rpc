@@ -15,7 +15,7 @@ Page web (SCM) ──postMessage──► Content script ──sendMessage──
 ### 1. Créer une application Discord
 
 1. Va sur [discord.com/developers/applications](https://discord.com/developers/applications) → **New Application**
-2. Copie le **Client ID** (tu en auras besoin à l'étape 3)
+2. Le **Client ID** est `1537886948432289853`
 3. Dans **Rich Presence → Art Assets**, upload les images :
    - `scm_logo` — logo Speedcube Master
    - `puzzle_3x3`, `puzzle_2x2`, `puzzle_4x4`, etc. — icônes des puzzles

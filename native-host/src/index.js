@@ -4,7 +4,7 @@
 const DiscordRPC = require('discord-rpc');
 
 // À remplacer par ton Client ID Discord (discord.com/developers/applications)
-const CLIENT_ID = process.env.DISCORD_CLIENT_ID || 'YOUR_DISCORD_CLIENT_ID';
+const CLIENT_ID = process.env.DISCORD_CLIENT_ID || '1537886948432289853';
 
 const PUZZLE_LABELS = {
   '2x2':  '2x2x2',
