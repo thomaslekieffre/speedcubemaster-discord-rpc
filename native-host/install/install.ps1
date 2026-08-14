@@ -22,21 +22,23 @@ Copy-Item -Force $BinSource $BinDest
 $chromePath  = "$InstallDir\chrome_$HostName.json"
 $firefoxPath = "$InstallDir\firefox_$HostName.json"
 
-@{
+$chromeJson = @{
   name             = $HostName
   description      = "Speedcube Master Discord RPC bridge"
   path             = $BinDest
   type             = "stdio"
   allowed_origins  = @("chrome-extension://$ExtensionId/")
-} | ConvertTo-Json | Set-Content -Encoding UTF8 $chromePath
+} | ConvertTo-Json
+[System.IO.File]::WriteAllText($chromePath, $chromeJson, [System.Text.UTF8Encoding]::new($false))
 
-@{
+$firefoxJson = @{
   name               = $HostName
   description        = "Speedcube Master Discord RPC bridge"
   path               = $BinDest
   type               = "stdio"
   allowed_extensions = @("speedcubemaster-discord-rpc@speedcubemaster.app")
-} | ConvertTo-Json | Set-Content -Encoding UTF8 $firefoxPath
+} | ConvertTo-Json
+[System.IO.File]::WriteAllText($firefoxPath, $firefoxJson, [System.Text.UTF8Encoding]::new($false))
 
 # Chrome / Edge (même clé de registre)
 $chromeRegPath = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$HostName"

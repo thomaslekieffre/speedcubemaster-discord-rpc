@@ -29,6 +29,24 @@ function connect() {
 
 connect();
 
+const MATCH_PATTERNS = [
+  /^https?:\/\/speedcubemaster\.app\//,
+  /^https?:\/\/[^/]+\.speedcubemaster\.app\//,
+  /^http:\/\/localhost:3000\//,
+];
+
+function isSCMUrl(url) {
+  return url && MATCH_PATTERNS.some(r => r.test(url));
+}
+
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (changeInfo.status === 'loading' && isSCMUrl(tab.url)) {
+    chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] })
+      .then(() => console.log('[SCM-RPC] content.js injected in tab', tabId))
+      .catch(e => console.log('[SCM-RPC] inject failed:', e.message));
+  }
+});
+
 chrome.runtime.onMessage.addListener((message) => {
   if (port) {
     port.postMessage(message);

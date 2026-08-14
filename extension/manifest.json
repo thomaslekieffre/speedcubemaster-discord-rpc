@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Affiche ta session Speedcube Master dans ton statut Discord.",
 
-  "permissions": ["nativeMessaging"],
+  "permissions": ["nativeMessaging", "scripting", "tabs"],
   "host_permissions": [
     "*://speedcubemaster.app/*",
     "*://*.speedcubemaster.app/*",
@@ -15,19 +15,7 @@
     "service_worker": "background.js"
   },
 
-  "content_scripts": [
-    {
-      "matches": [
-        "*://speedcubemaster.app/*",
-        "*://*.speedcubemaster.app/*",
-        "http://localhost:3000/*"
-      ],
-      "js": ["content.js"],
-      "run_at": "document_start"
-    }
-  ],
-
-  "icons": {
+"icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
