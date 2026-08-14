@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; display: flex; flex-wrap: wrap; }
+    .puzzle { width: 512px; height: 512px; position: relative; }
+    twisty-player { width: 512px; height: 512px; display: block; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import { TwistyPlayer } from 'https://cdn.cubing.net/js/cubing/twisty';
+
+    const PUZZLES = [
+      { key: 'puzzle_3x3',   puzzle: '3x3x3'   },
+      { key: 'puzzle_2x2',   puzzle: '2x2x2'   },
+      { key: 'puzzle_4x4',   puzzle: '4x4x4'   },
+      { key: 'puzzle_5x5',   puzzle: '5x5x5'   },
+      { key: 'puzzle_6x6',   puzzle: '6x6x6'   },
+      { key: 'puzzle_7x7',   puzzle: '7x7x7'   },
+      { key: 'puzzle_pyra',  puzzle: 'pyraminx' },
+      { key: 'puzzle_skewb', puzzle: 'skewb'    },
+      { key: 'puzzle_sq1',   puzzle: 'square1'  },
+      { key: 'puzzle_minx',  puzzle: 'megaminx' },
+      { key: 'puzzle_clock', puzzle: 'clock'    },
+      { key: 'puzzle_fto',   puzzle: 'fto'      },
+    ];
+
+    for (const { key, puzzle } of PUZZLES) {
+      const wrap = document.createElement('div');
+      wrap.className = 'puzzle';
+      wrap.dataset.key = key;
+
+      const player = new TwistyPlayer({
+        puzzle,
+        visualization: '3D',
+        background:    'none',
+        controlPanel:  'none',
+        hintFacelets:  'none',
+      });
+
+      wrap.appendChild(player);
+      document.body.appendChild(wrap);
+    }
+
+    // Signal Puppeteer que tout est monté
+    window.__PUZZLES_MOUNTED__ = true;
+  </script>
+</body>
+</html>
