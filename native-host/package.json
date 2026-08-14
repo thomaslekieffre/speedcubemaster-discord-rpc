@@ -1,0 +1,22 @@
+{
+  "name": "speedcubemaster-discord-rpc-host",
+  "version": "1.0.0",
+  "description": "Native messaging host — Speedcube Master Discord Rich Presence",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "pkg:win":   "pkg src/index.js --target node18-win-x64   --output dist/scm-discord-rpc-win.exe",
+    "pkg:mac":   "pkg src/index.js --target node18-macos-x64 --output dist/scm-discord-rpc-mac",
+    "pkg:linux": "pkg src/index.js --target node18-linux-x64 --output dist/scm-discord-rpc-linux",
+    "pkg:all":   "npm run pkg:win && npm run pkg:mac && npm run pkg:linux"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "assets": []
+  }
+}

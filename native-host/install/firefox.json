@@ -1,0 +1,9 @@
+{
+  "name": "com.speedcubemaster.discord_rpc",
+  "description": "Speedcube Master Discord RPC bridge",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_extensions": [
+    "speedcubemaster-discord-rpc@speedcubemaster.app"
+  ]
+}
