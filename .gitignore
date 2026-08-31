@@ -1,5 +1,12 @@
 node_modules/
 native-host/dist/
+/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# clé privée de signature du .crx — ne jamais committer
+extension/.ext-private-key.pem
+
+# artefact de build local obsolète (généré par le workflow Release)
+/extension-chrome.zip

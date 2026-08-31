@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # --- Native host : 3 binaires (pkg cross-compile depuis Linux) ---
+      - name: Build native host binaries
+        working-directory: native-host
+        run: |
+          npm ci
+          npm run pkg:all
+          ls -la dist
+
+      # --- Extension : zip Chrome + Firefox (même contenu) ---
+      - name: Package extension
+        run: |
+          mkdir -p dist
+          cd extension
+          zip -r -X ../dist/extension-chrome.zip . -x '.*'
+          cp ../dist/extension-chrome.zip ../dist/extension-firefox.zip
+          cd ..
+          ls -la dist
+
+      # --- Bundles d'install prêts à l'emploi (script + binaire ensemble) ---
+      - name: Assemble install bundles
+        run: |
+          mkdir -p dist/bundle-win dist/bundle-mac dist/bundle-linux
+          cp native-host/install/install.ps1   native-host/install/uninstall.ps1 dist/bundle-win/
+          cp native-host/dist/scm-discord-rpc-win.exe                              dist/bundle-win/
+          cp native-host/install/install.sh    native-host/install/uninstall.sh  dist/bundle-mac/
+          cp native-host/dist/scm-discord-rpc-mac                                  dist/bundle-mac/
+          cp native-host/install/install.sh    native-host/install/uninstall.sh  dist/bundle-linux/
+          cp native-host/dist/scm-discord-rpc-linux                               dist/bundle-linux/
+          cd dist
+          zip -r scm-discord-host-windows.zip bundle-win
+          zip -r scm-discord-host-macos.zip   bundle-mac
+          zip -r scm-discord-host-linux.zip   bundle-linux
+          ls -la
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            dist/extension-chrome.zip
+            dist/extension-firefox.zip
+            dist/scm-discord-host-windows.zip
+            dist/scm-discord-host-macos.zip
+            dist/scm-discord-host-linux.zip
