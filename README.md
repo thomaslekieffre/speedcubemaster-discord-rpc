@@ -1,98 +1,64 @@
 # Speedcube Master — Discord Rich Presence
 
-Affiche ta session [Speedcube Master](https://speedcubemaster.app) dans ton statut Discord.
-
-![Discord Rich Presence preview](docs/preview.png)
-
-## Fonctionnement
+Affiche ta session [Speedcube Master](https://speedcubemaster.app) dans ton
+statut Discord (puzzle, état, chrono).
 
 ```
-Page web (SCM) ──postMessage──► Content script ──sendMessage──► Background ──NativeMessaging──► Host Node.js ──IPC──► Discord
+Page web (SCM) ──postMessage──► Content script ──sendMessage──► Background
+   ──NativeMessaging──► Host natif ──IPC──► Discord (desktop)
 ```
 
 ## Installation
 
-### 1. Créer une application Discord
+Utilisateur final → **[`docs/INSTALL.md`](docs/INSTALL.md)**.
 
-1. Va sur [discord.com/developers/applications](https://discord.com/developers/applications) → **New Application**
-2. Le **Client ID** est `1537886948432289853`
-3. Dans **Rich Presence → Art Assets**, upload les images :
-   - `scm_logo` — logo Speedcube Master
-   - `puzzle_3x3`, `puzzle_2x2`, `puzzle_4x4`, etc. — icônes des puzzles
+Il faut deux morceaux : l'**extension** (navigateur) et le **native host**
+(pont local vers le Discord du bureau). Discord **desktop** doit tourner.
 
-### 2. Installer le native host
+## Composants
 
-Télécharge le binaire correspondant à ton OS depuis les [Releases](../../releases).
+| Dossier | Rôle |
+|---|---|
+| `extension/` | Extension MV3. ID figé par `key` : `mnggeieeajjaegjljfgobcgbjlakfhkg` (Chrome) / `speedcubemaster-discord-rpc@speedcubemaster.app` (Firefox) |
+| `native-host/` | Pont Node (`discord-rpc`) empaqueté en binaire par `pkg` |
+| `native-host/install/` | `install.ps1` / `install.sh` (+ `uninstall.*`) — écrivent les manifests Native Messaging pour Chrome/Edge/Brave/Chromium/Firefox |
+| `scm-integration/discord-rpc.ts` | Module à copier dans `speedcube-master/src/lib/discord-rpc.ts` (déjà intégré) |
+| `discord-assets/` | Les 13 images à uploader dans le portail Discord |
+| `scripts/generate-icons/` | Génération des PNG de puzzles (SVG pur) |
 
-**Windows**
-```powershell
-# Dans le dossier téléchargé
-.\install.ps1 -ExtensionId EXTENSION_ID
-```
+## Configuration Discord (une fois)
 
-**macOS / Linux**
-```bash
-chmod +x install.sh
-./install.sh EXTENSION_ID
-```
-
-> `EXTENSION_ID` est l'ID de l'extension Chrome (visible dans `chrome://extensions` après installation).  
-> Pour Firefox, l'ID est fixe : `speedcubemaster-discord-rpc@speedcubemaster.app`.
-
-### 3. Configurer le Client ID
-
-Ouvre le binaire installé et remplace `YOUR_DISCORD_CLIENT_ID` par ton Client ID, **ou** définis la variable d'environnement :
-
-```bash
-DISCORD_CLIENT_ID=123456789012345678
-```
-
-### 4. Installer l'extension
-
-- **Chrome** : [Chrome Web Store](#) *(lien à venir)*
-- **Firefox** : [Firefox Add-ons](#) *(lien à venir)*
-
-### 5. Redémarre Discord et ton navigateur
-
-La présence s'affiche dès que tu ouvres le timer sur Speedcubemaster.app.
-
----
+Propriétaire de l'app Discord → **[`docs/DISCORD_SETUP.md`](docs/DISCORD_SETUP.md)**.
+Client ID : `1537886948432289853`. Sans les Art Assets, la présence s'affiche
+sans images.
 
 ## Développement
 
-### Prérequis
-
-- Node.js 18+
-- Discord ouvert sur le bureau
-
-### Native host
+Pré-requis : Node 18+, Discord desktop ouvert.
 
 ```bash
+# Native host
 cd native-host
-npm install
-DISCORD_CLIENT_ID=ton_client_id node src/index.js
+npm ci
+DISCORD_CLIENT_ID=1537886948432289853 node src/index.js   # PowerShell : $env:DISCORD_CLIENT_ID=...
+
+# Extension (Chrome) : chrome://extensions → mode dev → charger extension/ non empaquetée
+# Extension (Firefox) : about:debugging → charger extension/manifest.json
 ```
 
-### Extension (Chrome)
+Debug : `chrome://extensions` → l'extension → *service worker* → Console,
+filtre `[SCM-RPC]`.
 
-1. `chrome://extensions` → activer le mode développeur
-2. **Charger l'extension non empaquetée** → sélectionner le dossier `extension/`
-3. Copie l'ID généré et passe-le à l'installeur du host
+## Publication
 
-### Extension (Firefox)
+Mainteneur → **[`RELEASING.md`](RELEASING.md)**.
 
-1. `about:debugging` → **Ce Firefox** → **Charger un module complémentaire temporaire**
-2. Sélectionne `extension/manifest.json`
+Un tag `v*` déclenche `.github/workflows/release.yml` : build des 3 binaires du
+host, zip des extensions, bundles d'install par OS, release draft.
 
----
+## Confidentialité
 
-## Intégration dans Speedcube Master
-
-Copier `scm-integration/discord-rpc.ts` dans `speedcube-master/src/lib/discord-rpc.ts`, puis appeler `updateDiscordPresence()` dans les composants timer/drill/review.
-
-Voir les commentaires du fichier pour les exemples d'usage.
-
----
+Aucune donnée envoyée à un serveur tiers. Voir [`PRIVACY.md`](PRIVACY.md).
 
 ## Licence
 

@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Speedcube Master — Discord Rich Presence",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Affiche ta session Speedcube Master dans ton statut Discord.",
+
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxhGXrSPntytOQjxmRhO5wFsht3wwxiQWSBI8Yxt69JFlqBMCwKzJnfZ9W4eOl6juoKZ+/waaZ6ucs7WkoJsmkLD/HQ+320qh315/+v2QMwYI/R8UFOzd4ZdENFkWjSsYA/0lQdU7gF955FrxWpTtx+tT8MPNoqy0D7u907NdMHfC3pkl8DrcypcCu0BW9iGgAmth0TGippimGYZ86NvUUQzkW+YvfFbEjg9Yo5VUVRWVRg+QlrP7524qJqWguKsROHdMx3eGTn+/NQEGnmRCsZJ7j/VUJr0X8cxgucHISiiYHbZtOsWspekDVSZhlNB1n3XjedEScAo3POljC+u+HwIDAQAB",
 
   "permissions": ["nativeMessaging", "scripting", "tabs"],
   "host_permissions": [
